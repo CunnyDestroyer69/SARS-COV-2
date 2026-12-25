@@ -15,7 +15,8 @@ export function h(tag, props, ...kids) {
 export const R = (s, cls = 'prose') => h('div.' + cls, { html: rich(s) });
 export const I = (s, tag = 'span') => h(tag, { html: inline(s) });
 export const key = (label, onclick, cls = '', o = {}) => h('button.key' + (cls ? '.' + cls.split(' ').join('.') : ''), { type: 'button', onclick, ...o }, label);
-export const bar = (v, label) => h('span.bar', { role: 'img', 'aria-label': label ?? `${Math.round(v * 100)} percent complete` }, h('i', { style: `transform:scaleX(${v})` }));
+// decorative: the percentage or score is always printed beside it
+export const bar = v => h('span.bar', { 'aria-hidden': true }, h('i', { style: `transform:scaleX(${v})` }));
 let tHost; export function toast(msg, kind = '') { tHost ??= document.body.appendChild(h('div.toasts', { role: 'status', 'aria-live': 'polite' })); const t = h('div.toast' + (kind ? '.' + kind : ''), I(msg)); tHost.append(t); setTimeout(() => t.classList.add('out'), 3400); setTimeout(() => t.remove(), 3800); while (tHost.children.length > 3) tHost.firstChild.remove(); }
 export const rnd = { int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)] };
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

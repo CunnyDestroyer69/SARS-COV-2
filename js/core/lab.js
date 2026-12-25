@@ -43,7 +43,7 @@ export class LabView {
     this.wall = canvasTex(640, 384, () => {}); const d = screen(5.2, 2.85, this.wall, -6.82, 4, -8.62); d.rotation.y = 0.6; this.scene.add(d);
     this.arm = { p: new Arm(M.orange), m: new Arm(M.blue) };
     for (const a of Object.values(this.arm)) { at(a.g, 6.9, -0.27, -3.6); this.scene.add(a.g); }
-    this.newt = { p: robot(M.orange), m: robot(M.blue) }; for (const n of Object.values(this.newt)) { at(n, -6.9, -0.27, -1.4, 0.9); this.scene.add(n); }
+    this.newt = { p: robot(M.orange), m: robot(M.blue) }; for (const n of Object.values(this.newt)) { at(n, -6.8, -0.27, -2.7, 0.8); this.scene.add(n); }
     this.ctl = new T.OrbitControls(this.camera, engine.canvas); Object.assign(this.ctl, { enableDamping: true, dampingFactor: 0.08, maxPolarAngle: 1.55, minPolarAngle: 0.15, enabled: false, zoomSpeed: 0.7, rotateSpeed: 0.7, panSpeed: 0.6 });
     engine.canvas.style.touchAction = 'none';
     this.speed = 1; this.playing = true; this.tick = 0;

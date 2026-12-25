@@ -29,7 +29,7 @@ export class Deck {
   tick() {
     const v = this.v, s = v.sim; if (!s || this.def !== v.def || this.n++ % 7) return; const rows = s.read(v.p);
     if (this.rd.children.length !== rows.length) this.rd.replaceChildren(...rows.map(() => h('div', h('dt'), h('dd'))));
-    rows.forEach(([l, x, u], i) => { const d = this.rd.children[i], a = l, b = (typeof x === 'number' ? num(x) : x) + (u ? ' ' + u : ''); if (d.firstChild.textContent !== a) d.firstChild.textContent = a; if (d.lastChild.textContent !== b) d.lastChild.textContent = b; });
+    rows.forEach(([l, x, u], i) => { const d = this.rd.children[i], a = l, b = (typeof x === 'number' ? num(x) : x) + (u ? ' ' + u : ''); if (d.firstChild.textContent !== a) d.firstChild.textContent = a; if (d.lastChild.textContent !== b) { d.lastChild.textContent = b; if (b.length > 11) d.classList.add('two'); } });
     this.plot.draw(s.plot(v.p)); if (this.cv.width) v.wall.redraw((g, W, H) => { g.fillStyle = '#14181b'; g.fillRect(0, 0, W, H); const k = Math.min(W / this.cv.width, H / this.cv.height), w = this.cv.width * k, q = this.cv.height * k; g.drawImage(this.cv, (W - w) / 2, (H - q) / 2, w, q); });
     if (v.time < 0.3) return; const p = prog(this.st.id);
     this.def.goals.forEach(([t, f], i) => { if (p.goals.includes(i)) return; let ok = false; try { ok = f(v.p, s); } catch { /* not ready yet */ } if (ok) { p.goals.push(i); save(); this.goals[i].classList.add('on'); toast('Goal reached: ' + t, 'good'); this.onGoal?.(p.goals.length === p.gt); } });

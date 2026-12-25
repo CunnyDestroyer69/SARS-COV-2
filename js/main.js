@@ -46,7 +46,7 @@ async function openLab(id, tab) {
   if (mode !== 'lab') { mode = 'lab'; hub?.leave(); setMode('lab'); hud.replaceChildren(); }
   work.replaceChildren(h('p.loading', 'Loading station ' + st.code)); const [con, labs] = await Promise.all([loadContent(st.sec), E ? loadLabs(st.sec) : null]); if (cur !== id) return;
   const c = con[id], body = h('div.con-b', { role: 'tabpanel', tabIndex: -1 }), list = [...(E && !wide.matches ? [['lab', 'Lab']] : []), ...TABS], first = list.some(t => t[0] === tab) ? tab : list[0][0];
-  const T = tabs(list, first, k => { body.replaceChildren(...(k === 'lab' ? [deck.el] : panel(k, st, c)).flat(9).filter(Boolean)); body.setAttribute('aria-labelledby', 'station-' + k); body.scrollTop = 0; tabNow = k; history.replaceState(null, '', `#lab-${id}${k === 'learn' || k === 'lab' ? '' : '/' + k}`); }, 'station');
+  const T = tabs(list, first, k => { body.replaceChildren(...(k === 'lab' ? [deck.el] : panel(k, st, c)).flat(9).filter(Boolean)); body.setAttribute('aria-labelledby', 'station-' + k); body.scrollTop = 0; tabNow = k; history.replaceState(null, '', `#lab-${id}${k === 'learn' || k === 'lab' ? '' : '-' + k}`); }, 'station');
   const seq = STATIONS.map(s => s.id), i = seq.indexOf(id), step = d => h('a.key.sm', { href: '#lab-' + seq[(i + d + seq.length) % seq.length], 'aria-label': `${d < 0 ? 'Previous' : 'Next'} station: ${byId[seq[(i + d + seq.length) % seq.length]].title}` }, d < 0 ? 'Previous' : 'Next');
   const con_ = h('section.console', { 'aria-label': 'Study console' }, h('div.con-h', h('div', h('span.code', subjName(st.subj) + ' ' + (id === 'x1' ? 'skills' : st.code)), h('h1', st.title)), h('div.con-n', step(-1), step(1))), T, body);
   if (E) {
@@ -66,20 +66,20 @@ async function openSheet(k) {
   sheetHost.replaceChildren(h('div.scrim', { onclick: closeSheet }), sh); hd.focus({ preventScroll: true }); const kids = await fn(() => openSheet(k)); if (sheetOn === k) body.replaceChildren(...kids.flat(9).filter(Boolean));
 }
 function closeSheet() { location.hash = mode === 'lab' && cur ? `#lab-${cur}` : E ? '#' : '#directory'; if (!E && mode !== 'lab') return; }
-function dropSheet() { if (!sheetOn) return; sheetOn = null; stopClock(); sheetHost.replaceChildren(); B.classList.remove('sheet-on'); if (E) E.paused = false; opener?.focus?.({ preventScroll: true }); }
+function dropSheet() { if (!sheetOn) return; sheetOn = null; stopClock(); sheetHost.replaceChildren(); B.classList.remove('sheet-on'); if (E) E.paused = false; if (stale && mode === 'ring') { stale = false; hub.refresh(); ringMode(hub.mode); } opener?.focus?.({ preventScroll: true }); }
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (B.classList.contains('menu-on')) setMenu(false); else if (sheetOn) closeSheet(); else if (mode === 'lab') location.hash = '#'; else if (hub?.mode === 'drive') hub.overview(); });
 
 /* ---------- routes ---------- */
 function setMode(m) { B.classList.remove('m-ring', 'm-lab'); B.classList.add('m-' + m); E?.resize(); }
 function route() {
-  const [k, tab] = decodeURIComponent(location.hash.slice(1)).split('/'); links.forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const [, k, tab] = location.hash.slice(1).match(/^(lab-[a-z]\d|[a-z]*)-?([a-z]*)/) || [, '', '']; links.forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (SHEETS[k]) { if (!E && !mode) { mode = 'none'; setMode('lab'); } openSheet(k); return; }
   const same = sheetOn && mode === 'lab' && k === 'lab-' + cur; dropSheet(); if (same) { document.title = `${byId[cur].title} | Parallax`; return; }
   const id = k.startsWith('lab-') && k.slice(4); if (byId[id]) { openLab(id, tab); return; }
   if (!E) { location.replace('#directory'); return; }
   if (mode !== 'ring') { const back = cur; mode = 'ring'; document.title = 'Parallax lab'; lab?.leave(); work.replaceChildren(); delete B.dataset.subj; setMode('ring'); if (back) hub.place(back); hub.refresh(); E.show(hub); ringMode(hub.mode); cur = null; }
 }
-onSave(() => { badge(); if (mode === 'ring') hub?.refresh(); });
+let stale = false; onSave(() => { badge(); if (mode !== 'ring') return; if (sheetOn) stale = true; else hub?.refresh(); });
 
 /* ---------- start ---------- */
 async function boot() {

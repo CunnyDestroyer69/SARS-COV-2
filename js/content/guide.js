@@ -1,0 +1,29 @@
+// Exam formats, command terms and internal assessment guidance.
+export default {
+  papers: {
+    p: [
+      ['Paper 1A', 'about 25 questions, 25 marks', 'Multiple choice, one mark each. No marks are lost for wrong answers, so never leave one blank.'],
+      ['Paper 1B', '20 marks', 'Data-based questions: graphs, gradients, uncertainties and judging evidence. Paper 1A and 1B are sat together in 1 h 30 min and count for 36%.'],
+      ['Paper 2', '1 h 30 min, 55 marks, 44%', 'Short-answer and extended-response questions on every theme. Calculator and data booklet allowed.'],
+      ['Scientific investigation', '24 marks, 20%', 'One investigation, up to 3000 words: research design, data analysis, conclusion, evaluation (6 marks each).']
+    ],
+    m: [
+      ['Paper 1', '1 h 30 min, 80 marks, 40%', 'No calculator. Section A: short questions. Section B: longer, connected questions. Know your exact trig values and log laws.'],
+      ['Paper 2', '1 h 30 min, 80 marks, 40%', 'Graphic display calculator required. Same two sections. Write what you typed in as mathematics, never as calculator syntax.'],
+      ['Mathematical exploration', '20 marks, 20%', 'A 12 to 20 page paper on a topic you choose: presentation 4, communication 4, personal engagement 3, reflection 3, use of mathematics 6.']
+    ]
+  },
+  note: 'Physics SL here follows the course first examined in 2025. Math AA SL follows the course first examined in 2021, which runs through the November 2028 exams; a revised math course is planned for first exams in May 2029. Ask your teacher which guide your exam session uses.',
+  terms: [
+    ['State / Write down', 'Give the answer. Little or no working is needed.'], ['Define', 'Give the precise meaning.'], ['Outline', 'Give a brief account or summary.'], ['Describe', 'Give a detailed account of what happens.'], ['Explain', 'Give a detailed account including reasons or causes. Link cause to effect.'],
+    ['Calculate', 'Obtain a number, showing the working.'], ['Determine', 'Obtain the only possible answer, often by combining several steps.'], ['Estimate', 'Obtain an approximate value.'], ['Find', 'Obtain an answer showing the relevant stages of working.'], ['Show that', 'The answer is given: write every step that leads to it, and one more significant figure than the question shows.'],
+    ['Hence', 'You must use the previous result.'], ['Hence or otherwise', 'Using the previous result is suggested, but another method is accepted.'], ['Sketch', 'A diagram or graph of the general shape with key features labeled.'], ['Draw', 'An accurate, labeled diagram or graph, with a ruler for straight lines.'], ['Deduce', 'Reach a conclusion from the information given.'], ['Suggest', 'Propose a possible answer or solution.'], ['Discuss', 'Offer a balanced review with a range of arguments.'], ['Distinguish', 'Make clear the differences between two or more things.'], ['Justify', 'Give valid reasons or evidence for an answer.'], ['Compare and contrast', 'Give similarities and differences, referring to both throughout.']
+  ],
+  tips: {
+    p: ['Write the formula, then substitute with SI units, then the answer with a unit.', 'Give final answers to the same number of significant figures as the least precise data, usually 2 or 3.', 'In “explain” answers, aim for one clear linked statement per mark.', 'On graphs, take the gradient from a large triangle on the line, not from data points.', 'If part (a) is a “show that” you cannot do, still use its answer in part (b).'],
+    m: ['Give exact answers, or 3 significant figures, unless told otherwise.', 'Keep full accuracy in the calculator until the last step.', 'Show a method even on Paper 2. A correct method earns marks when the final number is wrong.', 'Use about one minute per mark, plus ten minutes to check.', 'Put the calculator in radians for calculus and for any question with π in the interval.']
+  },
+  constants: [
+    ['Acceleration of free fall', 'g', String.raw`9.8\ \text{m s}^{-2}`], ['Gravitational constant', 'G', String.raw`6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}`], ['Avogadro constant', 'N_A', String.raw`6.02\times10^{23}\ \text{mol}^{-1}`], ['Gas constant', 'R', String.raw`8.31\ \text{J K}^{-1}\,\text{mol}^{-1}`], ['Boltzmann constant', 'k_B', String.raw`1.38\times10^{-23}\ \text{J K}^{-1}`], ['Stefan–Boltzmann constant', String.raw`\sigma`, String.raw`5.67\times10^{-8}\ \text{W m}^{-2}\,\text{K}^{-4}`], ['Coulomb constant', 'k', String.raw`8.99\times10^{9}\ \text{N m}^2\,\text{C}^{-2}`], ['Permittivity of free space', String.raw`\varepsilon_0`, String.raw`8.85\times10^{-12}\ \text{C}^2\,\text{N}^{-1}\,\text{m}^{-2}`], ['Permeability of free space', String.raw`\mu_0`, String.raw`4\pi\times10^{-7}\ \text{T m A}^{-1}`], ['Speed of light in a vacuum', 'c', String.raw`3.00\times10^{8}\ \text{m s}^{-1}`], ['Planck constant', 'h', String.raw`6.63\times10^{-34}\ \text{J s}`], ['Elementary charge', 'e', String.raw`1.60\times10^{-19}\ \text{C}`], ['Electron rest mass', 'm_e', String.raw`9.11\times10^{-31}\ \text{kg}=0.000549\ \text{u}`], ['Proton rest mass', 'm_p', String.raw`1.673\times10^{-27}\ \text{kg}=1.007276\ \text{u}`], ['Neutron rest mass', 'm_n', String.raw`1.675\times10^{-27}\ \text{kg}=1.008665\ \text{u}`], ['Unified atomic mass unit', 'u', String.raw`1.661\times10^{-27}\ \text{kg}=931.5\ \text{MeV}\,c^{-2}`], ['Solar constant', 'S', String.raw`1.36\times10^{3}\ \text{W m}^{-2}`], ['Fermi radius', 'R_0', String.raw`1.20\times10^{-15}\ \text{m}`], ['Light-year', String.raw`1\ \text{ly}`, String.raw`9.46\times10^{15}\ \text{m}`], ['Parsec', String.raw`1\ \text{pc}`, String.raw`3.26\ \text{ly}`], ['Astronomical unit', String.raw`1\ \text{AU}`, String.raw`1.50\times10^{11}\ \text{m}`], ['Electronvolt', String.raw`1\ \text{eV}`, String.raw`1.60\times10^{-19}\ \text{J}`], ['Kilowatt-hour', String.raw`1\ \text{kWh}`, String.raw`3.60\times10^{6}\ \text{J}`]
+  ]
+};

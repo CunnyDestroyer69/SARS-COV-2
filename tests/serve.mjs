@@ -1,0 +1,5 @@
+// Tiny static server for local testing: node tests/serve.mjs [port]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+const root = new URL('..', import.meta.url).pathname, types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json' };
+export const serve = port => new Promise(ok => { const s = createServer(async (q, r) => { let p = normalize(decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; try { const b = await readFile(join(root, p)); r.writeHead(200, { 'content-type': types[extname(p)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } }); s.listen(port, () => ok(s)); });
+if (process.argv[1] === new URL(import.meta.url).pathname) { const p = +process.argv[2] || 8080; await serve(p); console.log('http://localhost:' + p); }

@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Hub bench</title>
+<style>@font-face{font-family:"Chakra Petch";src:url(../vendor/fonts/chakra-petch-latin-600-normal.woff2);font-weight:600}@font-face{font-family:"Chakra Petch";src:url(../vendor/fonts/chakra-petch-latin-700-normal.woff2);font-weight:700}body{margin:0}#s{position:fixed;inset:0}canvas{width:100%;height:100%;display:block}</style>
+<div id="s"><canvas id="c"></canvas></div>
+<script type="module">
+import { Engine } from '../js/core/engine.js'; import { HubView } from '../js/world/hub.js';
+await Promise.all([document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('700 40px "Chakra Petch"')]);
+const e = new Engine(document.getElementById('c')), v = new HubView(e); e.show(v); window.V = v; window.E = e; window.ready = 1;
+</script>

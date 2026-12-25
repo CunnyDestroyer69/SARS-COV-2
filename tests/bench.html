@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lab bench</title>
+<style>@font-face{font-family:"Chakra Petch";src:url(../vendor/fonts/chakra-petch-latin-600-normal.woff2);font-weight:600}body{margin:0;background:#dfe5e4}#s{position:fixed;inset:0}canvas{width:100%;height:100%;display:block}</style>
+<div id="s"><canvas id="c"></canvas></div>
+<script type="module">
+import { Engine } from '../js/core/engine.js'; import { LabView } from '../js/core/lab.js'; import { STATIONS, byId, loadLabs } from '../js/core/index.js';
+await document.fonts.load('600 40px "Chakra Petch"');
+const e = new Engine(document.getElementById('c')), v = new LabView(e); e.show(v); v.enter();
+window.go = async id => { const st = byId[id], d = (await loadLabs(st.sec))[id]; if (!d) throw new Error('no lab ' + id); v.mount(d, st); return d.goals.length; };
+window.V = v; window.E = e; window.IDS = STATIONS.map(s => s.id); window.ready = 1;
+</script>
